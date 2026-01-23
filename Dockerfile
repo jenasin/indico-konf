@@ -7,9 +7,7 @@ ENV PATH="/opt/indico/.venv/bin:$PATH"
 
 # Kopírujeme vlastní konfiguraci
 COPY indico.conf.template /opt/indico/etc/indico.conf.template
-COPY entrypoint.sh /entrypoint.sh
-
-RUN chmod +x /entrypoint.sh
+COPY --chmod=755 entrypoint.sh /entrypoint.sh
 
 # Railway používá PORT proměnnou
 EXPOSE ${PORT:-8000}
